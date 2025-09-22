@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Consultant ELK</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --header-bg: #ffffff;
+      --body-bg: #185691;
+      --footer-bg: #ffffff;
+      --text: #20262d;
+      --muted: #6b778c;
+      --overlay: rgba(15, 23, 42, .55);
+      --modal-bg: #0b1220cc;
+      --modal-panel: #0b1220;
+      --modal-border: #1f2937;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;font-size:16px;line-height:1.5;display:flex;flex-direction:column;min-height:100vh;background:#fff}
+    header{background:var(--header-bg);height:60px;display:flex;align-items:center;justify-content:center}
+    main{flex:1;background:var(--body-bg);display:flex;align-items:center;justify-content:center;padding:24px}
+    footer{background:#fff;height:60px;display:flex;align-items:center;justify-content:center}
+
+    /* --- Modal --- */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;z-index:50}
+    .modal::before{content:"";position:absolute;inset:0;background:var(--overlay);backdrop-filter:blur(6px);animation:overlayIn .9s ease-out .05s forwards}
+    .modal-panel{position:relative;width:min(640px,94vw);border-radius:16px;border:1px solid var(--modal-border);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;background:var(--modal-panel);animation:modalIn .85s cubic-bezier(.22,.85,.36,1) .12s forwards}
+    .modal-header{padding:18px 20px;background:linear-gradient(180deg,#0e1627,#0b1220);width:100%;text-align:left}
+    .modal-title{color:#e5e7eb;font-weight:700;letter-spacing:.2px;font-size:20px}
+    .modal-body{background:linear-gradient(180deg,var(--modal-bg),#0b1220);color:#cbd5e1;padding:40px 22px;text-align:center;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;width:100%}
+    .small{font-size:18px;color:#e5e7eb;font-weight:600}
+    .modal-footer{display:none}
+
+    /* --- Lien LinkedIn --- */
+    .linkedin{display:inline-flex;align-items:flex-end;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:#e5e7eb;text-decoration:none;font-weight:600;font-size:15px;line-height:1}
+    .linkedin span{display:inline-block;transform:translateY(2px)}
+    .linkedin svg{width:22px;height:22px;fill:#0a66c2}
+
+    /* --- Animations --- */
+    @keyframes overlayIn{from{opacity:0}to{opacity:1}}
+    @keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @media (prefers-reduced-motion: reduce){.modal::before,.modal-panel{animation:none}}
+  </style>
+</head>
+<body>
+  <header></header>
+  <main role="status" aria-live="polite"><!-- contenu géré par le modal --></main>
+  <footer></footer>
+
+  <!-- Modal visible dès l'arrivée -->
+  <div class="modal" id="updateModal" aria-hidden="false" role="dialog">
+    <div class="modal-panel" role="document">
+      <div class="modal-header">
+        <h2 class="modal-title">Mise à jour du site</h2>
+      </div>
+      <div class="modal-body">
+        <p class="small">Merci de votre compréhension.</p>
+        <a class="linkedin" id="linkedinLink" href="https://www.linkedin.com/in/frederic-beaudeau-5a6434110/" target="_blank" rel="noopener" aria-label="Profil LinkedIn de Frédéric">
+          <span>Me joindre </span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V24h-4V8.5zm7.5 0h3.8v2.1h.05c.53-1 1.82-2.1 3.75-2.1 4.01 0 4.75 2.64 4.75 6.08V24h-3.99v-6.92c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V24H8V8.5z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
